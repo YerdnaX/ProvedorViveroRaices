@@ -19,7 +19,7 @@ Estado actual:
 - API FastAPI creada.
 - Scripts SQL creados para SQL Server.
 - Integracion con el backend principal creada.
-- Integracion visual creada en la app movil para lista y detalle de planta.
+- Integracion visual creada en la app movil solamente para detalle de planta/producto.
 
 ## Tecnologia
 
@@ -245,7 +245,22 @@ Luego el backend principal agregara esta informacion en cada producto de vivero:
 }
 ```
 
-La app usara ese campo ya incluido en la respuesta del backend principal y mostrara un card debajo de la disponibilidad actual.
+La app usara ese campo ya incluido en la respuesta del backend principal y mostrara un card solamente en la pantalla de detalle del producto/planta.
+
+No mostrar el card del provedor en los listados.
+
+Pantallas donde NO debe agregarse UI del provedor:
+
+```txt
+app/src/app/(tabs)/vivero.tsx
+app/src/app/(tabs)/productos.tsx
+```
+
+Pantalla donde SI debe mostrarse:
+
+```txt
+app/src/app/planta/[id].tsx
+```
 
 Texto sugerido para el card:
 
