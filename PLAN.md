@@ -29,6 +29,7 @@ El proyecto usara:
 - FastAPI.
 - Uvicorn para ejecutar la API local.
 - SQL Server usando la misma configuracion de conexion que el backend principal.
+- `pymssql` para conectarse a SQL Server desde Python.
 
 La conexion a base de datos seguira la misma idea del backend actual: variables de entorno para usuario, password, servidor, base de datos y puerto.
 
@@ -39,6 +40,19 @@ tiusr15pl_ProvedoresRaicesBosque
 ```
 
 Solo cambiara el nombre de las tablas usadas por cada provedor.
+
+No usar `pyodbc` para estos provedores, porque obliga a depender de un driver ODBC instalado en Windows. Usar `pymssql` evita configurar `DB_DRIVER`.
+
+Regla importante para consultas con parametros en `pymssql`:
+
+```py
+cursor.execute(
+    "SELECT * FROM ProvedorVivero_Productos WHERE IdProductoProvedor = %s",
+    (id_producto_provedor,),
+)
+```
+
+No usar `?` como placeholder en consultas parametrizadas, porque ese formato es de `pyodbc` y produce error de sintaxis en SQL Server cuando se usa con `pymssql`.
 
 ## Estructura propuesta
 

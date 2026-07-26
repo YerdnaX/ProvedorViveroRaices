@@ -8,14 +8,14 @@ router = APIRouter(prefix="/api", tags=["disponibilidad"])
 
 def convertir_producto(fila) -> ProductoProvedor:
     return ProductoProvedor(
-        idProductoProvedor=fila.IdProductoProvedor,
-        nombreProducto=fila.NombreProducto,
-        categoria=fila.Categoria,
-        cantidadDisponible=fila.CantidadDisponible,
-        precioProveedor=float(fila.PrecioProveedor),
-        tiempoReposicionDias=fila.TiempoReposicionDias,
-        estado=fila.Estado,
-        fechaActualizacion=fila.FechaActualizacion,
+        idProductoProvedor=fila["IdProductoProvedor"],
+        nombreProducto=fila["NombreProducto"],
+        categoria=fila["Categoria"],
+        cantidadDisponible=fila["CantidadDisponible"],
+        precioProveedor=float(fila["PrecioProveedor"]),
+        tiempoReposicionDias=fila["TiempoReposicionDias"],
+        estado=fila["Estado"],
+        fechaActualizacion=fila["FechaActualizacion"],
     )
 
 
@@ -57,9 +57,9 @@ def obtener_disponibilidad_por_producto(id_producto_provedor: int):
                 Estado,
                 FechaActualizacion
             FROM ProvedorVivero_Productos
-            WHERE IdProductoProvedor = ?
+            WHERE IdProductoProvedor = %s
             """,
-            id_producto_provedor,
+            (id_producto_provedor,),
         )
         fila = cursor.fetchone()
 

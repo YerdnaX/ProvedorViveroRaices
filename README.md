@@ -12,6 +12,8 @@ pip install -r requirements.txt
 
 Copiar `.env.example` a `.env` y completar las credenciales reales de SQL Server.
 
+Esta API usa `pymssql`, por lo que no necesita configurar `DB_DRIVER` ni instalar un driver ODBC en Windows.
+
 ## Base de datos
 
 La base de datos usada por los provedores es:
