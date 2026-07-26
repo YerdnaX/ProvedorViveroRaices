@@ -35,6 +35,17 @@ database/datos_prueba.sql
 uvicorn app.main:app --host 0.0.0.0 --port 8001 --reload
 ```
 
+## Render
+
+Para deploy en Render, este proyecto fija Python con:
+
+```txt
+runtime.txt
+python-3.12.8
+```
+
+Esto evita problemas de instalacion de `pymssql` cuando Render intenta usar una version de Python sin wheel compatible.
+
 ## Pruebas
 
 ```bash
