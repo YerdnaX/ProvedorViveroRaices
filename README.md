@@ -1,0 +1,43 @@
+# Provedor Vivero API
+
+API fake en Python con FastAPI para simular la disponibilidad de productos de un socio comercial del vivero.
+
+## Instalacion
+
+```bash
+python -m venv .venv
+.venv\Scripts\activate
+pip install -r requirements.txt
+```
+
+Copiar `.env.example` a `.env` y completar las credenciales reales de SQL Server.
+
+## Base de datos
+
+La base de datos usada por los provedores es:
+
+```txt
+tiusr15pl_ProvedoresRaicesBosque
+```
+
+Ejecutar primero:
+
+```txt
+database/crear_tablas.sql
+database/datos_prueba.sql
+```
+
+## Ejecutar
+
+```bash
+uvicorn app.main:app --host 0.0.0.0 --port 8001 --reload
+```
+
+## Pruebas
+
+```bash
+curl http://localhost:8001/api/health
+curl http://localhost:8001/api/disponibilidad
+curl http://localhost:8001/api/disponibilidad/1
+curl http://localhost:8001/api/disponibilidad/999
+```
