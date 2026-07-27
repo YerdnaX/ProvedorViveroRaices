@@ -115,9 +115,9 @@ FechaActualizacion   DATETIME NOT NULL DEFAULT GETDATE()
 Notas:
 
 - `IdProductoProvedor` sera el id propio del producto dentro del provedor.
-- La tabla `Productos` del backend principal tendra `IdProductoProvedorVivero`.
+- La tabla `Productos` del backend principal tendra `IdProductoProvedor`.
 - No habra foreign key entre la base principal y la base del provedor.
-- La relacion sera simulada con `Productos.IdProductoProvedorVivero = ProvedorVivero_Productos.IdProductoProvedor`.
+- La relacion sera simulada con `Productos.IdProductoProvedor = ProvedorVivero_Productos.IdProductoProvedor`.
 - `CantidadDisponible` sera el numero que la app mostrara en el nuevo card.
 - No crear foreign keys hacia las tablas principales del backend.
 - No mezclar datos del provedor con tablas como `Productos`, `Plantas` o `Categorias`.
@@ -233,7 +233,7 @@ Luego el backend principal agregara esta informacion en cada producto de vivero:
 ```json
 {
   "IdProducto": 1,
-  "IdProductoProvedorVivero": 1,
+  "IdProductoProvedor": 1,
   "Nombre": "Monstera Deliciosa",
   "Stock": 15,
   "Provedor": {
@@ -285,12 +285,12 @@ No se pudo consultar el provedor
 
 Actualizar el backend principal para que use este provedor solo cuando el producto tenga `TipoProducto = 'Planta'`.
 
-Para productos con `TipoProducto = 'ProductoVivero'`, el backend principal debe usar `PROVEDOR_PRODUCTOS_API_URL` y `Productos.IdProductoProvedorProductos`.
+Para productos con `TipoProducto = 'ProductoVivero'`, el backend principal debe usar `PROVEDOR_PRODUCTOS_API_URL` y `Productos.IdProductoProvedor`.
 
 El backend principal no debe asumir que `Productos.IdProducto` es igual al id del provedor. Debe usar siempre:
 
 ```txt
-Productos.IdProductoProvedorVivero
+Productos.IdProductoProvedor
 ```
 
 El backend principal debera tener una variable de entorno:
@@ -312,7 +312,7 @@ Esta regla se reutilizara para los siguientes provedores: configurar solo la URL
 Comportamiento esperado:
 
 - Si el producto es planta y el provedor responde correctamente, incluir `Provedor`.
-- Si `IdProductoProvedorVivero` esta vacio, incluir `Provedor: null`.
+- Si `IdProductoProvedor` esta vacio, incluir `Provedor: null`.
 - Si el producto no existe en el provedor, incluir `Provedor: null`.
 - Si la API del provedor esta apagada o falla, no romper la respuesta principal del backend; incluir `Provedor: null`.
 - La app no debe conocer la URL del provedor.
@@ -327,7 +327,7 @@ La primera implementacion se considerara lista cuando:
 - `GET /api/disponibilidad/{idProductoRaices}` retorne un producto por id.
 - Si el producto no existe, retorne 404 con mensaje claro.
 - La tabla `ProvedorVivero_Productos` exista en SQL Server.
-- La tabla `Productos` del backend principal tenga `IdProductoProvedorVivero`.
+- La tabla `Productos` del backend principal tenga `IdProductoProvedor`.
 - La tabla tenga datos seed para productos del vivero.
 - El README explique como instalar, sembrar datos y ejecutar la API.
 - El backend principal pueda enriquecer productos de vivero con `Provedor`.

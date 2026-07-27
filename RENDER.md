@@ -109,7 +109,7 @@ El backend principal seguira respondiendo:
 ```json
 {
   "IdProducto": 1,
-  "IdProductoProvedorVivero": 1,
+  "IdProductoProvedor": 1,
   "Nombre": "Monstera Deliciosa",
   "Provedor": {
     "cantidadDisponible": 35,
