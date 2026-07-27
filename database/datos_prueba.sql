@@ -8,11 +8,7 @@ USING (
         (2, 'Sansevieria', 'Plantas de Interior', 48, 4800.00, 2, 'Disponible'),
         (3, 'Pothos Dorado', 'Plantas de Interior', 60, 3300.00, 2, 'Disponible'),
         (4, 'Lavanda', 'Plantas de Exterior', 22, 2600.00, 5, 'Disponible'),
-        (5, 'Jazmin Estrella', 'Plantas de Exterior', 15, 3900.00, 6, 'Disponible'),
-        (6, 'Maceta de barro mediana', 'Macetas', 80, 2100.00, 1, 'Disponible'),
-        (7, 'Maceta decorativa blanca', 'Macetas', 42, 3200.00, 2, 'Disponible'),
-        (8, 'Fertilizante organico', 'Fertilizantes', 70, 1900.00, 1, 'Disponible'),
-        (9, 'Kit de jardineria basico', 'Herramientas', 12, 7200.00, 4, 'Pocas unidades')
+        (5, 'Jazmin Estrella', 'Plantas de Exterior', 15, 3900.00, 6, 'Disponible')
 ) AS origen (
     IdProductoProvedor,
     NombreProducto,

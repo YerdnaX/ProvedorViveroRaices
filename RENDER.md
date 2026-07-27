@@ -2,6 +2,8 @@
 
 Esta guia explica como publicar `Provedor Vivero API` en Render como un Web Service.
 
+Este provedor cubre solamente plantas (`TipoProducto = 'Planta'`). Los productos del vivero que no son plantas se publican en `provedor-productos`.
+
 ## Requisitos
 
 - Tener el repo del provedor subido a GitHub.
@@ -43,7 +45,7 @@ Start Command: uvicorn app.main:app --host 0.0.0.0 --port $PORT
 
 Render asigna el puerto mediante la variable `PORT`, por eso el start command debe usar `$PORT`.
 
-El repo incluye `runtime.txt` con:
+El repo incluye `runtime.txt` y `.python-version` con:
 
 ```txt
 python-3.12.8
@@ -61,6 +63,7 @@ DB_PASSWORD=password_sql
 DB_SERVER=tiusr15pl.cuc-carrera-ti.ac.cr
 DB_DATABASE=tiusr15pl_ProvedoresRaicesBosque
 DB_PORT=1433
+PYTHON_VERSION=3.12.8
 ```
 
 No agregar:

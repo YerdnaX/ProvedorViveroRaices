@@ -1,6 +1,9 @@
 # Provedor Vivero API
 
-API fake en Python con FastAPI para simular la disponibilidad de productos de un socio comercial del vivero.
+API fake en Python con FastAPI para simular la disponibilidad de plantas de un socio comercial del vivero.
+
+Este provedor cubre solamente productos con `TipoProducto = 'Planta'`.
+Los productos del vivero que no son plantas se manejan en `provedores/provedor-productos`.
 
 ## Instalacion
 

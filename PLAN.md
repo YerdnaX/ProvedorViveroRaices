@@ -4,7 +4,9 @@
 
 Crear una API fake en Python con FastAPI que simule un socio comercial del vivero.
 
-La API debe permitir consultar cuantos items tiene disponible el provedor para cada producto de vivero que ya se muestra en la app principal.
+Para este proyecto, `vivero` equivale a plantas. Esta API debe consultar disponibilidad solamente para productos con `TipoProducto = 'Planta'`.
+
+Los productos del vivero que no son plantas, como macetas, fertilizantes y herramientas, pertenecen al provedor separado `provedores/provedor-productos`.
 
 La app movil no consumira directamente esta API.
 
@@ -20,6 +22,7 @@ Estado actual:
 - Scripts SQL creados para SQL Server.
 - Integracion con el backend principal creada.
 - Integracion visual creada en la app movil solamente para detalle de planta/producto.
+- El provedor ahora queda limitado a plantas.
 
 ## Tecnologia
 
@@ -120,7 +123,7 @@ Notas:
 - No mezclar datos del provedor con tablas como `Productos`, `Plantas` o `Categorias`.
 - Si mas adelante el provedor necesita otras tablas, deben usar el mismo prefijo. Ejemplo: `ProvedorVivero_PedidosReposicion`.
 
-Datos fake iniciales sugeridos:
+Datos fake iniciales:
 
 ```txt
 Monstera Deliciosa
@@ -128,10 +131,6 @@ Sansevieria
 Pothos Dorado
 Lavanda
 Jazmin Estrella
-Maceta de barro mediana
-Maceta decorativa blanca
-Fertilizante organico
-Kit de jardineria basico
 ```
 
 ## Endpoints propuestos
@@ -284,7 +283,9 @@ No se pudo consultar el provedor
 
 ## Integracion futura con el backend principal
 
-Actualizar el backend principal para que `GET /api/productos/vivero`, `GET /api/productos/vivero-productos` y `GET /api/productos/{id}` incluyan la disponibilidad del provedor cuando el producto pertenezca al vivero.
+Actualizar el backend principal para que use este provedor solo cuando el producto tenga `TipoProducto = 'Planta'`.
+
+Para productos con `TipoProducto = 'ProductoVivero'`, el backend principal debe usar `PROVEDOR_PRODUCTOS_API_URL` y `Productos.IdProductoProvedorProductos`.
 
 El backend principal no debe asumir que `Productos.IdProducto` es igual al id del provedor. Debe usar siempre:
 
@@ -310,7 +311,7 @@ Esta regla se reutilizara para los siguientes provedores: configurar solo la URL
 
 Comportamiento esperado:
 
-- Si el provedor responde correctamente, incluir `Provedor`.
+- Si el producto es planta y el provedor responde correctamente, incluir `Provedor`.
 - Si `IdProductoProvedorVivero` esta vacio, incluir `Provedor: null`.
 - Si el producto no existe en el provedor, incluir `Provedor: null`.
 - Si la API del provedor esta apagada o falla, no romper la respuesta principal del backend; incluir `Provedor: null`.
